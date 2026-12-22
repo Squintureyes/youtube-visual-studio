@@ -100,14 +100,4 @@ window.openScene=openScene;
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW registration failed', err)));
 }
-</script></body></html>><div class="title">${esc(s.title)}</div></div><div class="excerpt">${esc(s.text.slice(0,145))}${s.text.length>145?'…':''}</div><span class="tag ${s.kind==='Vector Illustration'?'ill':s.kind==='Map / Diagram'?'map':s.kind.includes('Historical')?'archive':'photo'}">${esc(s.kind)}</span><button onclick="openScene(${i})">View / Edit</button></div>`).join('')}
-function openScene(i){selected=i;let s=scenes[i];$('emptyDetail').style.display='none';$('editor').style.display='block';$('sceneTitle').value=s.title;$('kind').value=s.kind;$('reason').value=s.reason;$('keywords').value=s.keywords;$('prompt').textContent=s.prompt}
-$('analyze').onclick=()=>{let raw=$('script').value.trim();if(!raw){alert('पहले script paste करें।');return}let chunks=raw.split(/\n\s*\n/).map(x=>x.trim()).filter(x=>x.length>18);if(chunks.length<2)chunks=raw.split(/(?<=[।.!?])\s+/).map(x=>x.trim()).filter(x=>x.length>18);scenes=chunks.map(build);render();$('emptyDetail').style.display='block';$('editor').style.display='none'};
-$('sample').onclick=()=>{$('script').value=sample};$('clear').onclick=()=>{$('script').value='';scenes=[];render();$('emptyDetail').style.display='block';$('editor').style.display='none'};
-$('save').onclick=()=>{if(selected<0)return;let s=scenes[selected];s.title=$('sceneTitle').value;s.kind=$('kind').value;s.reason=$('reason').value;s.keywords=$('keywords').value;render();openScene(selected)};
-$('copy').onclick=async()=>{let s=scenes[selected];if(!s)return;let v=s.kind==='Vector Illustration'?s.prompt:s.keywords+'\n\n'+s.prompt;try{await navigator.clipboard.writeText(v);$('copy').textContent='Copied ✓';setTimeout(()=>$('copy').textContent='Copy prompt',1300)}catch(e){alert(v)}};
-function dl(name,content,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
-$('export').onclick=()=>{if(!scenes.length)return;dl('youtube-visual-storyboard.txt',scenes.map(s=>`SCENE ${s.n}: ${s.title}\nTYPE: ${s.kind}\nWHY: ${s.reason}\nSEARCH KEYWORDS: ${s.keywords}\nSCRIPT: ${s.text}\nVISUAL DIRECTION:\n${s.prompt}\n`).join('\n'),'text/plain')};
-$('csv').onclick=()=>{if(!scenes.length)return;let q=v=>'"'+String(v).replace(/"/g,'""')+'"';let rows=[['Scene','Title','Visual Type','Reason','Search Keywords','Script','Prompt'],...scenes.map(s=>[s.n,s.title,s.kind,s.reason,s.keywords,s.text,s.prompt])];dl('youtube-visual-storyboard.csv',rows.map(r=>r.map(q).join(',')).join('\n'),'text/csv')};window.openScene=openScene;
-if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.error)); }
 </script></body></html>
