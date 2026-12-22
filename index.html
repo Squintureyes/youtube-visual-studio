@@ -3,10 +3,8 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#14213d">
-<meta name="description" content="Plan educational YouTube video visuals, scenes and storyboards.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/icon-192.svg">
+<meta name="description" content="Plan YouTube video visuals and storyboards offline.">
 <title>YouTube Visual Studio Mobile</title>
 <style>
 :root{--navy:#14213d;--blue:#3568d4;--bg:#f1f3f7;--ink:#202b40;--muted:#718096;--line:#e3e8f0}
@@ -50,7 +48,5 @@ $('copy').onclick=async()=>{let s=scenes[selected];if(!s)return;let v=s.kind==='
 function dl(name,content,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
 $('export').onclick=()=>{if(!scenes.length)return;dl('youtube-visual-storyboard.txt',scenes.map(s=>`SCENE ${s.n}: ${s.title}\nTYPE: ${s.kind}\nWHY: ${s.reason}\nSEARCH KEYWORDS: ${s.keywords}\nSCRIPT: ${s.text}\nVISUAL DIRECTION:\n${s.prompt}\n`).join('\n'),'text/plain')};
 $('csv').onclick=()=>{if(!scenes.length)return;let q=v=>'"'+String(v).replace(/"/g,'""')+'"';let rows=[['Scene','Title','Visual Type','Reason','Search Keywords','Script','Prompt'],...scenes.map(s=>[s.n,s.title,s.kind,s.reason,s.keywords,s.text,s.prompt])];dl('youtube-visual-storyboard.csv',rows.map(r=>r.map(q).join(',')).join('\n'),'text/csv')};window.openScene=openScene;
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW registration failed', err)));
-}
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.error)); }
 </script></body></html>
