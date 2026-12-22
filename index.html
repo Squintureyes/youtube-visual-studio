@@ -15,13 +15,13 @@ header{background:linear-gradient(120deg,#14213d,#35506d);color:white;padding:22
 header h1{font-size:20px;margin:0}header p{font-size:12px;color:#dbe4f1;margin:4px 0 0}.wrap{max-width:760px;margin:auto;padding:14px 12px 90px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:15px;margin:12px 0;box-shadow:0 3px 13px #1b2a4408}.card h2{font-size:16px;margin:0 0 11px}.hint{font-size:12px;color:var(--muted);margin:8px 0 0}textarea{width:100%;min-height:190px;border:1px solid #d5ddea;border-radius:11px;padding:12px;font:15px/1.6 inherit;resize:vertical;outline:none}button{font:inherit}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.btn{border:0;border-radius:10px;padding:11px 12px;font-weight:700;background:var(--blue);color:white;cursor:pointer}.btn.alt{background:#e9effb;color:#244b96}.btn.gray{background:#eef1f5;color:#40506a}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.stat{background:#f6f8fb;padding:10px 7px;border:1px solid var(--line);border-radius:10px;text-align:center}.stat b{font-size:22px;display:block}.stat small{font-size:11px;color:var(--muted)}.rules{font-size:12px;color:var(--muted)}.rules div{padding:6px 0;border-bottom:1px solid #f0f2f6}.scene{padding:12px 0;border-bottom:1px solid var(--line)}.scene:last-child{border:0}.scenehead{display:flex;align-items:flex-start;gap:9px}.num{font-size:12px;color:#8995a8;font-weight:800;padding-top:2px}.title{font-weight:700;flex:1}.tag{font-size:11px;font-weight:700;border-radius:20px;padding:4px 8px;display:inline-block;margin:7px 5px 0 0}.ill{background:#eee8ff;color:#6444a3}.photo{background:#dff3e5;color:#27683d}.archive{background:#fff0d9;color:#8b5a17}.map{background:#e2f0f7;color:#27617b}.excerpt{font-size:12px;color:var(--muted);margin:5px 0 8px}.scene button{border:0;background:#edf1f7;padding:8px 12px;border-radius:8px;color:#31435f;font-weight:650}.empty{text-align:center;padding:25px 10px;color:var(--muted);font-size:13px}.field{margin:10px 0}.field label{display:block;font-size:11px;color:var(--muted);font-weight:800;margin-bottom:4px}input,select{width:100%;padding:11px;border:1px solid #d8dfeb;border-radius:9px;background:white;color:var(--ink);font:inherit}.prompt{white-space:pre-wrap;background:#f7f8fb;border:1px solid var(--line);padding:12px;border-radius:10px;font-size:13px;overflow-wrap:anywhere}.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:9px 12px;z-index:4}.bottom button{width:100%;max-width:736px;display:block;margin:auto}.foot{text-align:center;font-size:11px;color:var(--muted);padding:8px}
 </style></head>
 <body>
-<header><h1>◉ YouTube Visual Studio</h1><p>Mobile Edition · Script se storyboard tak · No API required</p></header>
+<header><h1>◉ YouTube Visual Studio</h1><p>Mobile Edition · AI-assisted storyboard planning · No API required</p></header>
 <main class="wrap">
 <section class="card"><h2>① अपनी स्क्रिप्ट पेस्ट करें</h2><textarea id="script" placeholder="अपनी पूरी Hindi या English video script यहाँ paste करें..."></textarea><div class="actions"><button class="btn" id="analyze">✦ Analyze Script</button><button class="btn alt" id="sample">Sample Script</button><button class="btn gray" id="clear">Clear</button></div><p class="hint">बेहतर scene breakdown के लिए हर topic या paragraph के बाद खाली लाइन रखें।</p></section>
 <section class="card"><h2>② Visual Plan</h2><div class="stats"><div class="stat"><b id="total">0</b><small>Scenes</small></div><div class="stat"><b id="illustrations">0</b><small>Illustrations</small></div><div class="stat"><b id="photos">0</b><small>Real photos</small></div></div><div class="rules" style="margin-top:12px"><div>Topic / art movement → representative vector illustration</div><div>Specific artwork / artist / monument → authentic real image</div><div>Historical context → archival photo, map या context visual</div><div>हर suggestion को manually बदल सकते हैं।</div></div></section>
 <section class="card"><h2>③ Scene Breakdown</h2><div class="actions">
 <button class="btn alt" id="export">Export TXT</button><button class="btn gray" id="csv">Export CSV</button>
-<button class="btn" id="chatgpt">Analyze with ChatGPT ↗</button><button class="btn alt" id="allprompts">Generate Image Prompts</button>
+<button class="btn" id="chatgpt">AI Storyboard Review ↗</button><button class="btn alt" id="allprompts">Copy All Visual Prompts</button>
 <button class="btn gray" id="realrefs">Find Real Artwork References</button>
 </div><p class="hint">ChatGPT वाला बटन आपका storyboard clipboard में copy करके ChatGPT खोलता है। वहाँ Paste करके detailed analysis माँगें।</p><div id="scenes" class="empty">Script paste करके Analyze Script दबाएँ।</div></section>
 <section class="card"><h2>④ Scene Visual Direction</h2><div id="emptyDetail" class="empty">किसी scene पर View / Edit दबाएँ।</div><div id="editor" style="display:none"><div class="field"><label>SCENE TITLE</label><input id="sceneTitle"></div><div class="field"><label>VISUAL TYPE</label><select id="kind"><option>Vector Illustration</option><option>Real Artwork Photograph</option><option>Monument / Architecture Photo</option><option>Historical / Archival Photo</option><option>Map / Diagram</option><option>Other Real Photograph</option></select></div><div class="field"><label>WHY THIS VISUAL?</label><input id="reason"></div><div class="field"><label>SEARCH KEYWORDS</label><input id="keywords"></div><div class="field"><label>IMAGE PROMPT / VISUAL DIRECTION</label><div class="prompt" id="prompt"></div></div><div class="actions"><button class="btn alt" id="copy">Copy prompt</button><button class="btn gray" id="save">Save changes</button></div></div></section>
@@ -73,18 +73,47 @@ async function copyThenOpen(text, url, button, doneLabel){
   alert('Clipboard permission नहीं मिली। पहले Copy/Export करें, फिर ChatGPT खोलें।');
  }
 }
-$('chatgpt').dataset.original='Analyze with ChatGPT ↗';
+$('chatgpt').dataset.original='AI Storyboard Review ↗';
 $('chatgpt').onclick=()=>{
  if(!scenes.length){alert('पहले script analyze करें।');return}
- const brief=`You are helping plan visuals for an educational YouTube video. Review the storyboard below. Keep the creator's rule: use simple representative vector illustrations only when introducing a broad art category or movement; use authentic real photographs for specific artworks, artists, monuments and historical objects. Do not invent artwork titles or image sources. Flag uncertain classifications and suggest precise search phrases.\n\n${storyboardText()}\n\nPlease improve the visual classification scene by scene and give concise, practical recommendations.`;
- copyThenOpen(brief,'https://chatgpt.com/',$('chatgpt'),'Copied — paste in ChatGPT');
+ const brief=`ROLE
+You are an experienced visual researcher and storyboard editor for an educational YouTube channel about Indian art history.
+
+CREATOR'S VISUAL RULES
+1. When introducing a broad art category, school, tradition, movement or technique, suggest a simple, minimal, clean vector illustration that represents the group. Do not imitate a specific historical painting.
+2. When the narration discusses a specific artwork, named artist, manuscript, temple, monument or historical object, recommend an authentic photograph/reproduction of that exact subject. Never substitute a generic AI image.
+3. For historical events and social context, suggest relevant archival photographs, period objects, maps or diagrams, clearly distinguishing illustrative context from primary evidence.
+4. Never invent artwork titles, artists, dates, museum holdings, image URLs or sources. If unsure, write “VERIFY” and give a search phrase.
+5. Keep visuals horizontal 16:9. Vector prompts must be minimal, readable, no text, no labels, no watermark.
+6. Preserve the script's meaning and language. Do not rewrite the narration unless asked.
+
+TASK
+Review every scene below. Improve its visual type and give:
+- Scene number and short title
+- Recommended visual type: Vector Illustration / Real Artwork Photograph / Monument Photo / Archival Photo / Map or Diagram / Other Real Photograph
+- Why this visual fits the narration
+- Exact subject to show (if known)
+- Search phrase for finding a genuine image (for real-image scenes)
+- A ready-to-use image-generation prompt (only for vector/diagram scenes; for specific historical subjects, say “Use authentic reference image, do not generate”)
+- Confidence: High / Medium / Low
+- Fact-check note for uncertain names, dates or identifications
+
+Return a clear scene-by-scene table, then list any scenes that need fact-checking. Do not fabricate sources.
+
+STORYBOARD
+${storyboardText()}`;
+ copyThenOpen(brief,'https://chatgpt.com/',$('chatgpt'),'AI brief copied ✓');
 };
-$('allprompts').dataset.original='Generate Image Prompts';
+$('allprompts').dataset.original='Copy All Visual Prompts';
 $('allprompts').onclick=()=>{
  if(!scenes.length){alert('पहले script analyze करें।');return}
- const prompts=scenes.filter(s=>s.kind==='Vector Illustration').map(s=>`SCENE ${s.n}: ${s.title}\n${s.prompt}`).join('\n\n');
- if(!prompts){alert('अभी किसी scene को Vector Illustration नहीं चुना गया है।');return}
- copyThenOpen(prompts,'https://chatgpt.com/',$('allprompts'),'Prompts copied');
+ const prompts=scenes.map(s=>{
+  const instruction=s.kind==='Vector Illustration'
+   ? `GENERATE VECTOR IMAGE: ${s.prompt}`
+   : `DO NOT GENERATE A SUBSTITUTE IMAGE. Find an authentic real reference for: ${s.keywords||s.title}. Visual direction: ${s.prompt}`;
+  return `SCENE ${s.n}: ${s.title}\nTYPE: ${s.kind}\n${instruction}`;
+ }).join('\n\n');
+ copyThenOpen(prompts,'https://chatgpt.com/',$('allprompts'),'All directions copied ✓');
 };
 $('realrefs').dataset.original='Find Real Artwork References';
 $('realrefs').onclick=()=>{
